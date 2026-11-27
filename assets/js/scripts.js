@@ -1,23 +1,25 @@
-$(function() {
+$(function () {
   function setPortfolioImgHeight() {
     const portfolioImg = $('.lightbox-img');
-    portfolioImg.height(portfolioImg.width());
-    $('.last-img').height(portfolioImg.width());
+    if (portfolioImg.length) {
+      portfolioImg.height(portfolioImg.width());
+      $('.last-img').height(portfolioImg.width());
+    }
   }
 
-  const portfolioColumns = ($(window).width() >= 768) ? 'col-3' : 'col-4';
+  const portfolioColumns = $(window).width() >= 768 ? 'col-3' : 'col-4';
 
   $.ajax({
     url: 'assets/json/portfolio.json',
     method: 'GET',
     dataType: 'JSON',
-    success: function(result) {
+    success: function (result) {
       let content = '';
-      result.forEach(function(item) {
+      result.forEach(function (item) {
         content += `
-          <div class="${ portfolioColumns } p-0">
-            <a class="lightbox" data-lightbox-gallery="portfolio" href="assets/img/portfolio/${ item.source }" title="${ item.caption }">
-              <div class="lightbox-img w-100" style="background-image: url(assets/img/portfolio/${ item.source })"></div>
+          <div class="${portfolioColumns} p-0">
+            <a class="lightbox" data-lightbox-gallery="portfolio" href="${item.full}" title="${item.caption}">
+              <div class="lightbox-img w-100" role="img" aria-label="${item.title}" style="background-image: url(${item.thumb})"></div>
             </a>
           </div>
         `;
@@ -26,16 +28,17 @@ $(function() {
       $('#portfolio-container').html(content);
       $('.lightbox').topbox({ skin: 'zest' });
       setPortfolioImgHeight();
+    },
+    error: function () {
+      $('#portfolio-container').html('<p class="text-center">Unable to load portfolio items.</p>');
     }
   });
 
-  // Resize portfolio images
-  $(window).on('resize', function() {
+  $(window).on('resize', function () {
     setPortfolioImgHeight();
   });
 
-  // Navbar transparent background effect
-  $(window).on('scroll', function() {
+  $(window).on('scroll', function () {
     if ($('.navbar').offset().top > 100) {
       $('.navbar').addClass('bg-dark navbar-shadow').removeClass('py-3');
     } else {
@@ -43,18 +46,27 @@ $(function() {
     }
   });
 
-  // Progress bars animation
-  $(window).on('load scroll', function() {
+  $(window).on('load scroll', function () {
     const bottomOfWindow = $(window).scrollTop() + $(window).height();
 
-    const bottomOfObject = $('#about img').offset().top;
-    (bottomOfWindow > bottomOfObject)  &&  $('#about img').css('opacity', 1);
+    const imageBottom = $('#about img').offset().top;
+    if (bottomOfWindow > imageBottom) {
+      $('#about img').css('opacity', 1);
+    }
 
-    $('.progress-bar').each(function() {
+    $('.progress-bar').each(function () {
       const bottomOfObject = $(this).offset().top;
       const percentage = $(this).attr('aria-valuenow');
-      
-      (bottomOfWindow > bottomOfObject)  &&  $(this).css('width', percentage + '%');
+      if (bottomOfWindow > bottomOfObject) {
+        $(this).css('width', percentage + '%');
+      }
     });
+  });
+
+  $('#contact-form').on('submit', function (event) {
+    event.preventDefault();
+    $('#form-status')
+      .text('This GitHub Pages site is a static demo, so the contact form is disabled here. Please use the repository link below to view the full project.')
+      .show();
   });
 });

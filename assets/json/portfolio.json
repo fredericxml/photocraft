@@ -1,146 +1,218 @@
 [
   {
-    "caption": "Caption 1",
-    "source": "S__30040120.jpg"
+    "title": "Photo 01",
+    "caption": "Portfolio image 01",
+    "full": "assets/images/portfolio/full/photo-01.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-01.webp"
   },
   {
-    "caption": "Caption 2",
-    "source": "S__30040114.jpg"
+    "title": "Photo 02",
+    "caption": "Portfolio image 02",
+    "full": "assets/images/portfolio/full/photo-02.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-02.webp"
   },
   {
-    "caption": "Caption 3",
-    "source": "S__30040086.jpg"
+    "title": "Photo 03",
+    "caption": "Portfolio image 03",
+    "full": "assets/images/portfolio/full/photo-03.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-03.webp"
   },
   {
-    "caption": "Caption 4",
-    "source": "S__30040104.jpg"
+    "title": "Photo 04",
+    "caption": "Portfolio image 04",
+    "full": "assets/images/portfolio/full/photo-04.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-04.webp"
   },
   {
-    "caption": "Caption 5",
-    "source": "S__30040144.jpg"
+    "title": "Photo 05",
+    "caption": "Portfolio image 05",
+    "full": "assets/images/portfolio/full/photo-05.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-05.webp"
   },
   {
-    "caption": "Caption 6",
-    "source": "S__30040140.jpg"
+    "title": "Photo 06",
+    "caption": "Portfolio image 06",
+    "full": "assets/images/portfolio/full/photo-06.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-06.webp"
   },
   {
-    "caption": "Caption 7",
-    "source": "S__30040124.jpg"
+    "title": "Photo 07",
+    "caption": "Portfolio image 07",
+    "full": "assets/images/portfolio/full/photo-07.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-07.webp"
   },
   {
-    "caption": "Caption 8",
-    "source": "S__30040123.jpg"
+    "title": "Photo 08",
+    "caption": "Portfolio image 08",
+    "full": "assets/images/portfolio/full/photo-08.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-08.webp"
   },
   {
-    "caption": "Caption 9",
-    "source": "S__30040118.jpg"
+    "title": "Photo 09",
+    "caption": "Portfolio image 09",
+    "full": "assets/images/portfolio/full/photo-09.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-09.webp"
   },
   {
-    "caption": "Caption 10",
-    "source": "S__30040115.jpg"
+    "title": "Photo 10",
+    "caption": "Portfolio image 10",
+    "full": "assets/images/portfolio/full/photo-10.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-10.webp"
   },
   {
-    "caption": "Caption 11",
-    "source": "S__30040110.jpg"
+    "title": "Photo 11",
+    "caption": "Portfolio image 11",
+    "full": "assets/images/portfolio/full/photo-11.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-11.webp"
   },
   {
-    "caption": "Caption 12",
-    "source": "S__30040109.jpg"
+    "title": "Photo 12",
+    "caption": "Portfolio image 12",
+    "full": "assets/images/portfolio/full/photo-12.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-12.webp"
   },
   {
-    "caption": "Caption 13",
-    "source": "S__30040101.jpg"
+    "title": "Photo 13",
+    "caption": "Portfolio image 13",
+    "full": "assets/images/portfolio/full/photo-13.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-13.webp"
   },
   {
-    "caption": "Caption 14",
-    "source": "S__30040096.jpg"
+    "title": "Photo 14",
+    "caption": "Portfolio image 14",
+    "full": "assets/images/portfolio/full/photo-14.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-14.webp"
   },
   {
-    "caption": "Caption 15",
-    "source": "S__30040089.jpg"
+    "title": "Photo 15",
+    "caption": "Portfolio image 15",
+    "full": "assets/images/portfolio/full/photo-15.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-15.webp"
   },
   {
-    "caption": "Caption 16",
-    "source": "S__30253202.jpg"
+    "title": "Photo 16",
+    "caption": "Portfolio image 16",
+    "full": "assets/images/portfolio/full/photo-16.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-16.webp"
   },
   {
-    "caption": "Caption 17",
-    "source": "S__30203941.jpg"
+    "title": "Photo 17",
+    "caption": "Portfolio image 17",
+    "full": "assets/images/portfolio/full/photo-17.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-17.webp"
   },
   {
-    "caption": "Caption 18",
-    "source": "S__30203938.jpg"
+    "title": "Photo 18",
+    "caption": "Portfolio image 18",
+    "full": "assets/images/portfolio/full/photo-18.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-18.webp"
   },
   {
-    "caption": "Caption 19",
-    "source": "S__30203937.jpg"
+    "title": "Photo 19",
+    "caption": "Portfolio image 19",
+    "full": "assets/images/portfolio/full/photo-19.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-19.webp"
   },
   {
-    "caption": "Caption 20",
-    "source": "S__30203936.jpg"
+    "title": "Photo 20",
+    "caption": "Portfolio image 20",
+    "full": "assets/images/portfolio/full/photo-20.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-20.webp"
   },
   {
-    "caption": "Caption 21",
-    "source": "S__30203935.jpg"
+    "title": "Photo 21",
+    "caption": "Portfolio image 21",
+    "full": "assets/images/portfolio/full/photo-21.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-21.webp"
   },
   {
-    "caption": "Caption 22",
-    "source": "S__30203930.jpg"
+    "title": "Photo 22",
+    "caption": "Portfolio image 22",
+    "full": "assets/images/portfolio/full/photo-22.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-22.webp"
   },
   {
-    "caption": "Caption 23",
-    "source": "S__30203908.jpg"
+    "title": "Photo 23",
+    "caption": "Portfolio image 23",
+    "full": "assets/images/portfolio/full/photo-23.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-23.webp"
   },
   {
-    "caption": "Caption 24",
-    "source": "S__30203906.jpg"
+    "title": "Photo 24",
+    "caption": "Portfolio image 24",
+    "full": "assets/images/portfolio/full/photo-24.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-24.webp"
   },
   {
-    "caption": "Caption 25",
-    "source": "S__30179347.jpg"
+    "title": "Photo 25",
+    "caption": "Portfolio image 25",
+    "full": "assets/images/portfolio/full/photo-25.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-25.webp"
   },
   {
-    "caption": "Caption 26",
-    "source": "S__30171263.jpg"
+    "title": "Photo 26",
+    "caption": "Portfolio image 26",
+    "full": "assets/images/portfolio/full/photo-26.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-26.webp"
   },
   {
-    "caption": "Caption 27",
-    "source": "S__30040132.jpg"
+    "title": "Photo 27",
+    "caption": "Portfolio image 27",
+    "full": "assets/images/portfolio/full/photo-27.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-27.webp"
   },
   {
-    "caption": "Caption 28",
-    "source": "S__30040125.jpg"
+    "title": "Photo 28",
+    "caption": "Portfolio image 28",
+    "full": "assets/images/portfolio/full/photo-28.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-28.webp"
   },
   {
-    "caption": "Caption 29",
-    "source": "S__30040116.jpg"
+    "title": "Photo 29",
+    "caption": "Portfolio image 29",
+    "full": "assets/images/portfolio/full/photo-29.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-29.webp"
   },
   {
-    "caption": "Caption 30",
-    "source": "S__30040113.jpg"
+    "title": "Photo 30",
+    "caption": "Portfolio image 30",
+    "full": "assets/images/portfolio/full/photo-30.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-30.webp"
   },
   {
-    "caption": "Caption 31",
-    "source": "S__30040139.jpg"
+    "title": "Photo 31",
+    "caption": "Portfolio image 31",
+    "full": "assets/images/portfolio/full/photo-31.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-31.webp"
   },
   {
-    "caption": "Caption 32",
-    "source": "S__30040138.jpg"
+    "title": "Photo 32",
+    "caption": "Portfolio image 32",
+    "full": "assets/images/portfolio/full/photo-32.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-32.webp"
   },
   {
-    "caption": "Caption 33",
-    "source": "S__30040131.jpg"
+    "title": "Photo 33",
+    "caption": "Portfolio image 33",
+    "full": "assets/images/portfolio/full/photo-33.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-33.webp"
   },
   {
-    "caption": "Caption 34",
-    "source": "S__30040108.jpg"
+    "title": "Photo 34",
+    "caption": "Portfolio image 34",
+    "full": "assets/images/portfolio/full/photo-34.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-34.webp"
   },
   {
-    "caption": "Caption 35",
-    "source": "S__30040105.jpg"
+    "title": "Photo 35",
+    "caption": "Portfolio image 35",
+    "full": "assets/images/portfolio/full/photo-35.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-35.webp"
   },
   {
-    "caption": "Caption 36",
-    "source": "S__30040094.jpg"
+    "title": "Photo 36",
+    "caption": "Portfolio image 36",
+    "full": "assets/images/portfolio/full/photo-36.webp",
+    "thumb": "assets/images/portfolio/thumb/photo-36.webp"
   }
 ]
