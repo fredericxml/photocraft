@@ -1,5 +1,8 @@
 * text=auto
-*.css linguist-vendored
-*.scss linguist-vendored
-*.js linguist-vendored
+
+# Bundled third-party lightbox assets
+/public/css/home/skin-zest.min.css linguist-vendored
+/public/css/home/topbox.min.css linguist-vendored
+/public/js/home/topbox.min.js linguist-vendored
+
 CHANGELOG.md export-ignore

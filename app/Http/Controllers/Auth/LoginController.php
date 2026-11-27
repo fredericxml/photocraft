@@ -21,14 +21,17 @@ class LoginController extends Controller {
     $remember = $request->remember;
   
     if (Auth::attempt($credentials, $remember)) {
+      $request->session()->regenerate();
       return redirect()->intended('admin');
     }
   
     return redirect('login')->with('message', 'Ops! You have entered invalid credentials!');
   }
 
-  public function logout() {
+  public function logout(Request $request) {
     Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
     return redirect('/');
   }
 }

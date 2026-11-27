@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\Registered;
 use App\Models\User;
@@ -28,9 +27,10 @@ class RegisterController extends Controller {
       'password' => 'required|string'
     ]);
 
-    $password = DB::table('settings')->first()->registration_password;
+    $password = config('photocraft.registration_password');
 
-    if ($request->password === $password) {
+    if (is_string($password) && $password !== '' && hash_equals($password, $request->password)) {
+      $request->session()->regenerate();
       $request->session()->put('verified_registration', true);
       return redirect('/register/verified');
     }
@@ -54,6 +54,7 @@ class RegisterController extends Controller {
     ]);
     
     Auth::login($user);
+    $request->session()->regenerate();
     event(new Registered($user));
     
     $request->session()->forget('verified_registration');

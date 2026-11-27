@@ -76,8 +76,7 @@ $('#photo-list .delete').on('click', function() {
         method   : 'DELETE',
         dataType : 'json',
         data: {
-          id       : photo.data('id'),
-          filename : photo.data('filename')
+          id : photo.data('id')
         },
         success: function(result) {
           location.reload();

@@ -1,62 +1,139 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# PhotoCraft
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+PhotoCraft is a full-stack photography content management system built with Laravel and MySQL. It combines a public photography portfolio with an administrative dashboard for managing galleries, profile information, contact messages, and visitor statistics.
 
-## About Laravel
+Originally developed in 2021.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Public website
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Responsive photography portfolio with an image carousel, gallery, and lightbox.
+- Lazy-loaded gallery images.
+- Photographer profile, biography, skills, and contact information.
+- Contact form with optional email notifications to administrators.
 
-## Learning Laravel
+### Administration
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Dashboard with daily, unique, and total visitor counts and unread message statistics.
+- Upload, edit, and delete carousel and portfolio photos.
+- Manage profile details, skills, contact information, and social links.
+- Read and delete incoming messages and toggle email notifications.
+- Registration protected by a configurable access password, email verification, login, password recovery, and account settings.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Technology stack
 
-## Laravel Sponsors
+- PHP and Laravel 8
+- MySQL / MariaDB
+- Blade, Bootstrap 5, jQuery, and JavaScript
+- Laravel Mail and Notifications
+- Composer and PHPUnit
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Getting started
 
-### Premium Partners
+### Requirements
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
+- PHP 7.3 or 8.0 (the original application's runtime generation), with the extensions required by Laravel and Composer, including PDO MySQL, Mbstring, OpenSSL, Fileinfo, DOM, XML, and Tokenizer.
+- Composer 2
+- MySQL or MariaDB
+- Internet access for frontend libraries loaded from CDNs.
 
-## Contributing
+This is a historical application with legacy dependencies. Use an isolated local development environment rather than exposing it to the public internet.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Installation
 
-## Code of Conduct
+Clone the repository and open its root directory. Install the locked PHP dependencies:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+```
 
-## Security Vulnerabilities
+Copy the example environment file to `.env` (`cp .env.example .env` on macOS/Linux, or `Copy-Item .env.example .env` in PowerShell), then generate an application key:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+Create an empty MySQL database named `photocraft` and configure its connection in `.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=photocraft
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Use the database credentials for your local environment. Set `PHOTOCRAFT_REGISTRATION_PASSWORD` to a private access password of your choice to enable administrator registration.
+
+Initialize the database with the bundled sample profile and gallery:
+
+```bash
+php artisan migrate --seed
+```
+
+Alternatively, import `photocraft.sql` into an empty database instead of running the migration and seeding command. Do not use both initialization methods on the same database.
+
+Start the development server:
+
+```bash
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000`. The public website uses bundled CSS and JavaScript and CDN-hosted libraries; a Node.js build is not required for the standard application.
+
+### Administrator access
+
+1. Open `/register` and enter the configured registration access password.
+2. Create an account with a username, email address, and password.
+3. Verify the email address using the verification link.
+4. Open `/admin` to manage the website. Use `/login` for subsequent sign-ins.
+
+No administrator account is seeded. All verified accounts have administrator access, so keep the registration access password private. Leave it empty when no additional accounts should be registered.
+
+### Email configuration
+
+The default `MAIL_MAILER=log` writes outgoing email to Laravel's log instead of sending it. For local development, retrieve the verification link from `storage/logs/laravel.log` and open it in the same browser session. Use the URL shown by the development server consistently and set `APP_URL` accordingly.
+
+To deliver actual verification, password reset, and contact notification emails, configure an SMTP mailer in `.env`:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_HOST=
+MAIL_PORT=587
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=
+MAIL_FROM_NAME="PhotoCraft"
+```
+
+Use your mail provider's settings and never commit `.env`. Contact notification emails can be enabled from the message management page.
+
+### File storage
+
+Gallery uploads are stored in `public/img/photo/`, and the profile image is stored in `public/img/`. The PHP process needs write access to these directories, `storage/`, and `bootstrap/cache/`. Back up uploaded images together with the database when retaining local data.
+
+## Project structure
+
+```text
+app/                  Controllers, models, middleware, notifications
+config/               Application and framework configuration
+database/             Migrations, factories, and seeders
+public/               Public entry point, images, CSS, and JavaScript
+resources/views/      Public, authentication, and administrator views
+routes/               Application routes
+tests/                PHPUnit feature and unit tests
+photocraft.sql        Alternative database initialization script
+```
+
+## Testing
+
+After installing dependencies and generating an application key, enable the PDO SQLite extension (`pdo_sqlite`) and run:
+
+```bash
+php artisan test
+```
+
+The test configuration uses an in-memory SQLite database rather than the local MySQL database. Feature tests cover the seeded homepage, registration access control, and rejection of unsolicited notification requests.

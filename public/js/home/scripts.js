@@ -132,9 +132,15 @@ $(function() {
         }
       },
       error: function(error) {
-        $.each(error.responseJSON.errors, function(name, value) {
-          $('#' + name).addClass('is-invalid').siblings('div').html(value);
-        });
+        if (error.responseJSON && error.responseJSON.errors) {
+          $.each(error.responseJSON.errors, function(name, value) {
+            $('#' + name).addClass('is-invalid').siblings('div').text(value);
+          });
+        } else {
+          $('#contact .alert').removeClass('d-none').text(error.status === 429
+            ? 'Too many requests. Please try again later.'
+            : 'Unable to send your message. Please try again.');
+        }
 
         $('#contact form .btn-dark').toggleClass('d-none');
       }

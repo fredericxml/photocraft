@@ -12,6 +12,7 @@ class PhotoController extends Controller {
   }
 
   public function show($section) {
+    abort_unless(in_array($section, ['carousel', 'portfolio'], true), 404);
     return view('admin/photo-list', [
       'section' => $section,
       'photos'  => $this->Photo->getPhotos($section)
@@ -20,8 +21,9 @@ class PhotoController extends Controller {
 
   public function store(Request $request) {
     $request->validate([
-      'photo'   => 'required|image',
-      'caption' => 'nullable|string'
+      'section' => 'required|in:carousel,portfolio',
+      'photo'   => 'required|image|mimes:jpeg,jpg,png,gif,bmp,webp',
+      'caption' => 'nullable|string|max:500'
     ]);
 
     $file = $request->photo;
@@ -41,37 +43,44 @@ class PhotoController extends Controller {
   }
   
   public function update(Request $request) {
-    $id        = $request->id;
-    $old_photo = $request->old_photo;
-
     $request->validate([
-      'photo'   => 'nullable|image',
-      'caption' => 'nullable|string'
+      'id'      => 'required|integer',
+      'photo'   => 'nullable|image|mimes:jpeg,jpg,png,gif,bmp,webp',
+      'caption' => 'nullable|string|max:500'
     ]);
+
+    $id = $request->id;
+    $photo = $this->Photo->findPhoto($id);
+    abort_unless($photo, 404);
 
     $data = ['caption' => $request->caption];
 
-    if ($request->photo <> '') {
+    if ($request->hasFile('photo')) {
       $file = $request->photo;
       $filename = uniqid() . '.' . $file->extension();
       $file->move(public_path('img/photo'), $filename);
 
       $data['filename'] = $filename;
-      unlink(public_path('img/photo/' . $old_photo));
     }
 
-    $message = $this->Photo->updatePhoto($id, $data) ? 'Your photo has been updated!' : 'Nothing was updated!';
+    $updated = $this->Photo->updatePhoto($id, $data);
+    if (isset($data['filename'])) {
+      $this->removePhotoFile($updated ? $photo->filename : $data['filename']);
+    }
+    $message = $updated ? 'Your photo has been updated!' : 'Nothing was updated!';
     Session::flash('message', $message);
 
     return true;
   }
 
   public function destroy(Request $request) {
-    $id       = $request->id;
-    $filename = $request->filename;
+    $request->validate(['id' => 'required|integer']);
+    $id = $request->id;
+    $photo = $this->Photo->findPhoto($id);
+    abort_unless($photo, 404);
 
     if ($this->Photo->deletePhoto($id)) {
-      unlink(public_path('img/photo/' . $filename));
+      $this->removePhotoFile($photo->filename);
       $message = 'Your photo has been deleted!';
     } else {
       $message = 'Nothing was deleted!';
@@ -79,5 +88,15 @@ class PhotoController extends Controller {
     Session::flash('message', $message);
 
     return true;
+  }
+
+  private function removePhotoFile($filename) {
+    if (!is_string($filename) || $filename !== basename($filename)) {
+      return;
+    }
+    $path = public_path('img/photo/' . $filename);
+    if (is_file($path)) {
+      unlink($path);
+    }
   }
 }

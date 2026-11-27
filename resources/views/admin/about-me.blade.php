@@ -9,7 +9,6 @@
 
     <form action="/admin/interface/about/update" enctype="multipart/form-data" method="POST">
       @csrf
-      <input type="hidden" name="old_photo" value="{{ $admin->photo }}">
       <input type="hidden" id="skill-list" name="skill" value="{{ $admin->skills }}">
 
       <div class="mb-3">

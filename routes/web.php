@@ -24,7 +24,7 @@ use App\Http\Controllers\AccountController;
 */
 
 Route::get('/', [HomeController::class, 'index']);
-Route::post('/send-message', [HomeController::class, 'sendMessage']);
+Route::post('/send-message', [HomeController::class, 'sendMessage'])->middleware('throttle:10,1');
 Route::post('/notify-admin', [HomeController::class, 'notifyAdmin']);
 
 
@@ -67,10 +67,10 @@ Route::group(['middleware' => ['auth', 'verified']], function() {
 // Authentication
 Route::group(['middleware' => 'guest'], function() {
   Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-  Route::post('/login', [LoginController::class, 'login']);
+  Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:10,1');
   
   Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm']);
-  Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail']);
+  Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])->middleware('throttle:6,1');
   
   Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
   Route::post('/reset-password', [ResetPasswordController::class, 'reset']);
@@ -85,9 +85,9 @@ Route::group(['middleware' => 'auth'], function() {
 });
 
 Route::get('/register', [RegisterController::class, 'showVerifyRegistrationForm']);
-Route::post('/register/verify', [RegisterController::class, 'verifyRegistration']);
+Route::post('/register/verify', [RegisterController::class, 'verifyRegistration'])->middleware('throttle:10,1');
 
 Route::get('/register/verified', [RegisterController::class, 'showRegistrationForm']);
-Route::post('/register/verified', [RegisterController::class, 'register']);
+Route::post('/register/verified', [RegisterController::class, 'register'])->middleware('throttle:10,1');
 
-Route::post('/logout', [LoginController::class, 'logout']);
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth');

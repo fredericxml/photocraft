@@ -9,7 +9,7 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 class VerificationController extends Controller {
   public function __construct() {
     $this->middleware('signed')->only('verify');
-    $this->middleware('throttle:6,1')->only('resendVerificationEmail');
+    $this->middleware('throttle:6,1')->only('resend');
   }
 
   public function showVerification() {

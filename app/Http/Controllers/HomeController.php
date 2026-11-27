@@ -30,8 +30,8 @@ class HomeController extends Controller {
 
   public function sendMessage(Request $request) {
     $validated = $request->validate([
-      'name'    => 'required|string',
-      'email'   => 'required|email',
+      'name'    => 'required|string|max:100',
+      'email'   => 'required|email|max:255',
       'message' => 'required|string|max:1000'
     ]);
 
@@ -40,8 +40,10 @@ class HomeController extends Controller {
       'data'   => []
     );
 
+    $request->session()->forget('pending_message_notification');
     if ($this->Home->sendMessage($validated)) {
       if ($this->Core->getSetting()->email_notification == 1) {
+        $request->session()->put('pending_message_notification', $validated);
         $notify = array(
           'status' => true,
           'data'   => $validated
@@ -59,12 +61,9 @@ class HomeController extends Controller {
   }
 
   public function notifyAdmin(Request $request) {
-    $validated = $request->validate([
-      'name'    => 'required|string',
-      'email'   => 'required|email',
-      'message' => 'required|string|max:1000'
-    ]);
-    
+    $validated = $request->session()->pull('pending_message_notification');
+    abort_unless($validated && $this->Core->getSetting()->email_notification == 1, 403);
+
     $users = User::all();
     $admin = $this->Home->getAdminData();
     $name  = $admin->first_name . ' ' . $admin->last_name;
@@ -72,5 +71,7 @@ class HomeController extends Controller {
     foreach ($users as $user) {
       Notification::send($user, new MessageSent($name, $validated));
     }
+
+    return response()->json(['status' => true]);
   }
 }

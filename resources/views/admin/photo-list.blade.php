@@ -20,7 +20,7 @@
             </td>
             <td class="align-middle w-50">
               <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editPhotoModal-{{ $photo->id }}"><i class="fas fa-pencil-alt me-1"></i> Edit</button>
-              <button class="btn btn-sm btn-danger delete" data-id="{{ $photo->id }}" data-filename="{{ $photo->filename }}"><i class="fas fa-trash-alt me-1"></i> Delete</button>
+              <button class="btn btn-sm btn-danger delete" data-id="{{ $photo->id }}"><i class="fas fa-trash-alt me-1"></i> Delete</button>
             </td>
           </tr>
         @endforeach
@@ -75,7 +75,6 @@
             <form>
               <input type="hidden" name="_method" value="PUT">
               <input type="hidden" name="id" value="{{ $photo->id }}">
-              <input type="hidden" name="old_photo" value="{{ $photo->filename }}">
 
               <div class="modal-body py-0">
                 <div class="text-center mb-5">

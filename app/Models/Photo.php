@@ -13,6 +13,10 @@ class Photo extends Model {
       ->get();
   }
   
+  public function findPhoto($id) {
+    return DB::table('photos')->where('id', $id)->first();
+  }
+
   public function addNewPhoto($data) {
     return DB::table('photos')->insert($data);
   }

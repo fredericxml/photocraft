@@ -24,13 +24,14 @@ class InterfaceController extends Controller {
   }
 
   public function updateAboutMe(Request $request) {
-    $old_photo = $request->old_photo;
+    $old_photo = $this->Interface->getAdminData()->photo;
 
     $request->validate([
-      'photo'      => 'nullable|image',
-      'first_name' => 'required|string',
-      'last_name'  => 'nullable|string',
-      'bio'        => 'nullable|string|max:1000'
+      'photo'      => 'nullable|image|mimes:jpeg,jpg,png,gif,bmp,webp',
+      'first_name' => 'required|string|max:255',
+      'last_name'  => 'nullable|string|max:255',
+      'bio'        => 'nullable|string|max:1000',
+      'skill'      => 'required|json'
     ]);
 
     $data = array(
@@ -40,16 +41,22 @@ class InterfaceController extends Controller {
       'skills'     => $request->skill
     );
 
-    if ($request->photo <> '') {
+    if ($request->hasFile('photo')) {
       $file = $request->photo;
       $filename = uniqid() . '.' . $file->extension();
       $file->move(public_path('img/'), $filename);
 
       $data['photo'] = $filename;
-      unlink(public_path('img/' . $old_photo));
     }
 
-    $message = $this->Interface->updateAdminData($data) ? 'Your profile has been updated!' : 'Nothing was updated!';
+    $updated = $this->Interface->updateAdminData($data);
+    if (isset($data['photo'])) {
+      $filename = $updated ? $old_photo : $data['photo'];
+      if (is_string($filename) && $filename === basename($filename) && is_file(public_path('img/' . $filename))) {
+        unlink(public_path('img/' . $filename));
+      }
+    }
+    $message = $updated ? 'Your profile has been updated!' : 'Nothing was updated!';
     Session::flash('message', $message);
 
     return redirect()->back();

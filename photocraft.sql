@@ -51,7 +51,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id`, `first_name`, `last_name`, `photo`, `bio`, `skills`, `greetings`, `email`, `phone`, `location`, `facebook`, `twitter`, `telegram`, `instagram`, `whatsapp`) VALUES
-(1, 'Photo', 'Craft', '60bc9fb51df85.jpg', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illo aperiam dolores suscipit ea nisi exercitationem impedit vero unde corrupti. In sed fugit expedita voluptatem quidem aliquid distinctio voluptatibus tempore dolores.', '[{\"id\":1,\"name\":\"Photography\",\"percentage\":\"80\"},{\"id\":2,\"name\":\"Photomotion\",\"percentage\":\"85\"},{\"id\":3,\"name\":\"Photoshop\",\"percentage\":\"75\"}]', 'Need to say hi, wanna contact admin, idea, feedback or want to advertise here? Okay, it\'s simple! Just fill the fields and feel free to leave your message.', 'photocraft8@gmail.com', '081234567890', 'Medan, ID', 'frederic.davidsen.35', 'fdavidsen8', 'fdavidsen', 'frederic_davidsen', '+6281234567890');
+(1, 'Photo', 'Craft', '60bc9fb51df85.jpg', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illo aperiam dolores suscipit ea nisi exercitationem impedit vero unde corrupti. In sed fugit expedita voluptatem quidem aliquid distinctio voluptatibus tempore dolores.', '[{\"id\":1,\"name\":\"Photography\",\"percentage\":\"80\"},{\"id\":2,\"name\":\"Photomotion\",\"percentage\":\"85\"},{\"id\":3,\"name\":\"Photoshop\",\"percentage\":\"75\"}]', 'Need to say hi, wanna contact admin, idea, feedback or want to advertise here? Okay, it\'s simple! Just fill the fields and feel free to leave your message.', 'photographer@example.com', '', 'Example City', '', '', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -105,7 +105,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (2, '2014_10_12_100000_create_password_resets_table', 1),
 (3, '2019_08_19_000000_create_failed_jobs_table', 1),
 (4, '2021_06_16_181028_create_visitors_table', 1),
-(5, '2021_06_16_181127_create_messages_table', 1);
+(5, '2021_06_16_181127_create_messages_table', 1),
+(6, '2026_11_26_000000_create_photocraft_tables', 1);
 
 -- --------------------------------------------------------
 
@@ -169,8 +170,8 @@ INSERT INTO `photos` (`id`, `section`, `filename`, `caption`) VALUES
 
 CREATE TABLE `settings` (
   `id` bigint(20) NOT NULL,
-  `registration_password` varchar(255) NOT NULL,
-  `email_notification` tinyint(1) NOT NULL
+  `registration_password` varchar(255) NOT NULL DEFAULT '',
+  `email_notification` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -178,7 +179,7 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`id`, `registration_password`, `email_notification`) VALUES
-(1, 'photocraft4517', 1);
+(1, '', 0);
 
 -- --------------------------------------------------------
 
@@ -296,7 +297,7 @@ ALTER TABLE `messages`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `photos`
