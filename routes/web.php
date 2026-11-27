@@ -26,6 +26,7 @@ use App\Http\Controllers\AccountController;
 Route::get('/', [HomeController::class, 'index']);
 Route::post('/send-message', [HomeController::class, 'sendMessage'])->middleware('throttle:10,1');
 Route::post('/notify-admin', [HomeController::class, 'notifyAdmin']);
+Route::get('/optimize/{size}/{filename}', [HomeController::class, 'optimizeImg']);
 
 
 

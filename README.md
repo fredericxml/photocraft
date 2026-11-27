@@ -1,6 +1,6 @@
 # PhotoCraft
 
-PhotoCraft is a full-stack photography content management system built with Laravel and MySQL. It combines a public photography portfolio with an administrative dashboard for managing galleries, profile information, contact messages, and visitor statistics.
+PhotoCraft is a full-stack photography content management system built with Laravel and MySQL. It combines a public photography portfolio with an administrative dashboard for managing galleries, profile information, contact messages, and visitor statistics. Images are resized and compressed on demand, with caching for repeated requests.
 
 Originally developed in 2021.
 
@@ -10,13 +10,14 @@ Originally developed in 2021.
 
 - Responsive photography portfolio with an image carousel, gallery, and lightbox.
 - Lazy-loaded gallery images.
+- On-demand image resizing, JPEG compression, and caching for gallery, carousel, and profile images.
 - Photographer profile, biography, skills, and contact information.
 - Contact form with optional email notifications to administrators.
 
 ### Administration
 
 - Dashboard with daily, unique, and total visitor counts and unread message statistics.
-- Upload, edit, and delete carousel and portfolio photos.
+- Upload, edit, and delete carousel and portfolio photos, with optimized thumbnails and previews.
 - Manage profile details, skills, contact information, and social links.
 - Read and delete incoming messages and toggle email notifications.
 - Registration protected by a configurable access password, email verification, login, password recovery, and account settings.
@@ -26,6 +27,7 @@ Originally developed in 2021.
 - PHP and Laravel 8
 - MySQL / MariaDB
 - Blade, Bootstrap 5, jQuery, and JavaScript
+- Intervention Image 2 and Intervention ImageCache 2 (GD)
 - Laravel Mail and Notifications
 - Composer and PHPUnit
 
@@ -33,7 +35,7 @@ Originally developed in 2021.
 
 ### Requirements
 
-- PHP 7.3 or 8.0 (the original application's runtime generation), with the extensions required by Laravel and Composer, including PDO MySQL, Mbstring, OpenSSL, Fileinfo, DOM, XML, and Tokenizer.
+- PHP 7.3 or 8.0 (the original application's runtime generation), with the extensions required by Laravel and Composer, including PDO MySQL, Mbstring, OpenSSL, Fileinfo, DOM, XML, and Tokenizer, as well as GD with JPEG support for image optimization.
 - Composer 2
 - MySQL or MariaDB
 - Internet access for frontend libraries loaded from CDNs.
@@ -115,6 +117,19 @@ Use your mail provider's settings and never commit `.env`. Contact notification 
 
 Gallery uploads are stored in `public/img/photo/`, and the profile image is stored in `public/img/`. The PHP process needs write access to these directories, `storage/`, and `bootstrap/cache/`. Back up uploaded images together with the database when retaining local data.
 
+## Image optimization
+
+PhotoCraft serves resized images through `/optimize/{size}/{filename}`. The endpoint uses predefined widths, preserves the original aspect ratio, and returns JPEG images at quality 80. Processed images are cached for 24 hours using Laravel's configured cache store (the file cache by default).
+
+| Preset | Width | Use |
+| --- | ---: | --- |
+| `w-800` | 800 px | Profile image |
+| `w-photo-1200` | 1200 px | Homepage carousel |
+| `w-photo-800` | 800 px | Gallery lightbox and admin preview |
+| `w-photo-400` | 400 px | Gallery and admin thumbnails |
+
+The original files remain in their upload directories. Invalid presets or missing image files return HTTP 404. GD with JPEG support is required; support for other uploaded raster formats depends on the installed GD build.
+
 ## Project structure
 
 ```text
@@ -136,4 +151,4 @@ After installing dependencies and generating an application key, enable the PDO 
 php artisan test
 ```
 
-The test configuration uses an in-memory SQLite database rather than the local MySQL database. Feature tests cover the seeded homepage, registration access control, and rejection of unsolicited notification requests.
+The test configuration uses an in-memory SQLite database rather than the local MySQL database. Feature tests cover the seeded homepage, registration access control, rejection of unsolicited notification requests, optimized image URLs on public and admin pages, invalid image requests, and JPEG output dimensions. The image tests require GD with JPEG support.

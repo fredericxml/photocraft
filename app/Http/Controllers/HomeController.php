@@ -9,6 +9,8 @@ use App\Models\User;
 use App\Notifications\MessageSent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
+use Intervention\Image\Facades\Image;
+use Intervention\Image\Exception\NotReadableException;
 
 class HomeController extends Controller {
   public function __construct() {
@@ -73,5 +75,38 @@ class HomeController extends Controller {
     }
 
     return response()->json(['status' => true]);
+  }
+
+  public function optimizeImg($size, $filename) {
+    $presets = [
+      'w-800'        => ['path' => '',       'width' => 800],
+      'w-photo-1200' => ['path' => 'photo/', 'width' => 1200],
+      'w-photo-800'  => ['path' => 'photo/', 'width' => 800],
+      'w-photo-400'  => ['path' => 'photo/', 'width' => 400]
+    ];
+
+    abort_unless(isset($presets[$size]), 404);
+    abort_unless(preg_match('/\A[A-Za-z0-9_-]+\.(?:jpe?g|png|gif|bmp|webp)\z/i', $filename), 404);
+
+    $config = $presets[$size];
+    $directory = realpath(public_path('img/' . $config['path']));
+    abort_unless($directory !== false, 404);
+
+    $source = realpath($directory . DIRECTORY_SEPARATOR . $filename);
+    abort_unless($source !== false && dirname($source) === $directory && is_file($source), 404);
+
+    try {
+      $img = Image::cache(function ($image) use ($source, $config) {
+        $image->make($source)
+          ->resize($config['width'], null, function ($constraint) {
+            $constraint->aspectRatio();
+          })
+          ->encode('jpg', 80);
+      }, 1440, true);
+    } catch (NotReadableException $exception) {
+      abort(404);
+    }
+
+    return $img->response('jpg', 80);
   }
 }

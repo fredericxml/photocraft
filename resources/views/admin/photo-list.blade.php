@@ -16,7 +16,7 @@
         @foreach ($photos as $photo)
           <tr>
             <td class="w-50">
-              <img src="{{ asset('img/photo/' . $photo->filename) }}" alt="{{ $photo->caption }}">
+              <img src="{{ url('optimize/w-photo-400/' . $photo->filename) }}" alt="{{ $photo->caption }}">
             </td>
             <td class="align-middle w-50">
               <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editPhotoModal-{{ $photo->id }}"><i class="fas fa-pencil-alt me-1"></i> Edit</button>
@@ -78,7 +78,7 @@
 
               <div class="modal-body py-0">
                 <div class="text-center mb-5">
-                  <img class="shadow" src="{{ asset('img/photo/' . $photo->filename) }}" alt="{{ $photo->caption }}">
+                  <img class="shadow" src="{{ url('optimize/w-photo-800/' . $photo->filename) }}" alt="{{ $photo->caption }}">
                 </div>
                 
                 <div class="mb-1">

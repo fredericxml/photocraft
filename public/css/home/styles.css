@@ -35,6 +35,7 @@ footer a:hover {
 .navbar-brand {
   color: rgba(255, 255, 255, 0.55) !important;
   transition: 0.25s;
+  font-size: 1rem;
 }
 .navbar-brand:hover {
   color: #fff !important;

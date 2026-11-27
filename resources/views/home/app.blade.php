@@ -49,7 +49,7 @@
           @php $i = 0 @endphp
           @foreach ($carousel as $item)
             <div class="carousel-item {{ $i == 0 ? 'active' : '' }}" data-bs-interval="10000">
-              <img class="lazy d-block w-100" data-src="{{ asset('img/photo/' . $item->filename) }}" alt="{{ $item->caption }}">
+              <img class="lazy d-block w-100" data-src="{{ url('optimize/w-photo-1200/' . $item->filename) }}" alt="{{ $item->caption }}">
               <div class="carousel-caption">
                 <p class="text-break-spaces">{{ $item->caption }}</p>
               </div>
@@ -77,8 +77,8 @@
         <div class="row justify-content-center bg-dark">
           @foreach ($portfolio as $item)
             <div class="photo col-4 p-0">
-              <a class="lightbox" data-lightbox-gallery="portfolio" href="{{ asset('img/photo/' . $item->filename) }}" title="{{ $item->caption }}">
-                <div class="lazy lightbox-img w-100" data-bg="{{ asset('img/photo/' . $item->filename) }}"></div>
+              <a class="lightbox" data-lightbox-gallery="portfolio" href="{{ url('optimize/w-photo-800/' . $item->filename) }}" title="{{ $item->caption }}">
+                <div class="lazy lightbox-img w-100" data-bg="{{ url('optimize/w-photo-400/' . $item->filename) }}"></div>
               </a>
             </div>
           @endforeach
@@ -93,7 +93,7 @@
         </div>
         <div class="row align-items-center justify-content-center">
           <div class="col-md-4 text-center">
-            <img class="w-100 mt-5 mb-3" src="{{ asset('img/' . $admin->photo) }}" alt="{{ $admin->first_name . $admin->last_name }}">
+            <img class="w-100 mt-5 mb-3" src="{{ url('optimize/w-800/' . $admin->photo) }}" alt="{{ $admin->first_name . $admin->last_name }}">
             <h4 class="mb-4">{{ $admin->first_name . ' ' . $admin->last_name }}</h4>
           </div>
           <div class="col-md-8">
