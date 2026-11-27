@@ -152,3 +152,9 @@ php artisan test
 ```
 
 The test configuration uses an in-memory SQLite database rather than the local MySQL database. Feature tests cover the seeded homepage, registration access control, rejection of unsolicited notification requests, optimized image URLs on public and admin pages, invalid image requests, and JPEG output dimensions. The image tests require GD with JPEG support.
+
+## License
+
+The original PhotoCraft source code is licensed under the [MIT License](LICENSE).
+Photography assets and third-party materials are not covered by this grant; their
+respective rights, licenses, and notices continue to apply.
