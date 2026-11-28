@@ -1,0 +1,28 @@
+/* Local form actions mirror the Laravel routes; email is simulated. */
+(() => {
+  const {state,go,save,fileData}=Demo;
+  const emailOK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  function fail(form,errors){form.querySelectorAll('.is-invalid').forEach(n=>n.classList.remove('is-invalid'));form.querySelectorAll('.form-text.text-danger').forEach(n=>n.remove());for(const [name,msg] of Object.entries(errors)){const field=form.elements.namedItem(name);if(!field)continue;field.classList.add('is-invalid');const node=document.createElement('div');node.className='form-text text-danger';node.textContent=msg;field.insertAdjacentElement('afterend',node);}}
+  document.addEventListener('submit',async event=>{
+    const form=event.target, path=form.getAttribute('action');if(!path||!path.startsWith('/'))return;
+    event.preventDefault();const d=Object.fromEntries(new FormData(form));const a=Demo.account();const back=(msg='')=>go(Demo.route,msg);const errors={};const req=(key)=>{if(!String(d[key]||'').trim())errors[key]='The '+key.replaceAll('_',' ')+' field is required.';};
+    switch(path){
+      case '/login':{req('username');req('password');if(Object.keys(errors).length)return fail(form,errors);const user=state.accounts.find(x=>x.username===d.username&&x.password===d.password);if(!user)return back('Ops! You have entered invalid credentials!');state.user=user.username;const dest=state.intended||'admin';delete state.intended;return go(user.verified?dest:'email/verify');}
+      case '/logout':delete state.user;return go('');
+      case '/register/verify':if(d.password!=='smile')return back('Incorrect password!');state.registration=true;return go('register/verified');
+      case '/register/verified':req('username');if(state.accounts.some(x=>x.username===d.username))errors.username='The username has already been taken.';if(!emailOK(d.email))errors.email='The email must be a valid email address.';else if(state.accounts.some(x=>x.email===d.email))errors.email='The email has already been taken.';if((d.password||'').length<8||d.password!==d.password_confirmation)errors.password='The password must be at least 8 characters and match the confirmation.';if(Object.keys(errors).length)return fail(form,errors);state.accounts.push({username:d.username,email:d.email,password:d.password,verified:false});state.user=d.username;delete state.registration;return go('email/verify','Account successfully created! Email verification is simulated.');
+      case '/email/resend':return back('Verification link generated locally (no email sent).');
+      case '/forgot-password':if(!emailOK(d.email)||!state.accounts.some(x=>x.email===d.email))return fail(form,{email:'We can’t find a user with that email address.'});state.resetEmail=d.email;return back('Password reset link generated locally (no email sent).');
+      case '/reset-password':if(state.resetEmail!==d.email)return fail(form,{email:'This password reset token is invalid.'});if((d.password||'').length<8||d.password!==d.password_confirmation)return fail(form,{password:'The password must be at least 8 characters and match the confirmation.'});state.accounts.find(x=>x.email===d.email).password=d.password;delete state.resetEmail;return go('login','Your password has been reset!');
+      case '/admin/account/change-username':req('username');if(state.accounts.some(x=>x.username===d.username))errors.username='The username has already been taken.';if((d.username||'').length>255)errors.username='The username may not be greater than 255 characters.';if(Object.keys(errors).length)return fail(form,errors);a.username=d.username;state.user=d.username;return back('Your username has been changed!');
+      case '/admin/account/change-password':if(d.old_password!==a.password)return back('Incorrect old password!');if((d.new_password||'').length<8||d.new_password!==d.new_password_confirmation)return fail(form,{new_password:'The new password must be at least 8 characters and match the confirmation.'});a.password=d.new_password;return back('Your password has been changed!');
+      case '/admin/interface/contact/update':if(d.email&&!emailOK(d.email))errors.email='The email must be a valid email address.';for(const k of ['phone','whatsapp'])if(d[k]&&!/^\+?\d+$/.test(d[k]))errors[k]='The '+k+' must be a number.';if(Object.keys(errors).length)return fail(form,errors);for(const k of ['greetings','email','phone','location','facebook','twitter','telegram','instagram','whatsapp'])state.admin[k]=d[k]||'';return back();
+      case '/admin/interface/about/update':req('first_name');if(Object.keys(errors).length)return fail(form,errors);try{const filename=await fileData(d.photo);if(filename){delete state.images[state.admin.photo];state.admin.photo=filename;}}catch(e){return fail(form,{photo:e.message});}for(const k of ['first_name','last_name','bio'])state.admin[k]=d[k]||'';state.admin.skills=d.skill;try{return back();}catch{return fail(form,{photo:'Browser storage is full.'});}
+    }
+  });
+  // A local link stands in for the link that would normally arrive by email.
+  if(Demo.route==='email/verify'&&Demo.account()){
+    const p=document.createElement('p');p.className='small text-center mt-3 mb-0';const a=document.createElement('a');a.href='email/verified/';a.textContent='Open demo verification link';a.addEventListener('click',e=>{e.preventDefault();Demo.account().verified=true;go('email/verified','Your email address was successfully verified!');});p.append(a);document.querySelector('form').after(p);
+  }
+  if(Demo.route==='forgot-password'&&state.resetEmail){const a=document.createElement('a');a.href='reset-password/demo/';a.className='small d-block mt-3';a.textContent='Open demo reset link';document.querySelector('form').after(a);}
+})();

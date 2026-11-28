@@ -1,197 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <base href="./">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Static demo for PhotoCraft, a legacy photography portfolio and gallery project.">
-
+    <meta name="csrf-token" content="demo">
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0" crossorigin="anonymous">
-    <link href="assets/css/styles.css" rel="stylesheet">
-    <link href="assets/css/topbox.min.css" rel="stylesheet">
-    <link href="assets/css/skin-zest.min.css" rel="stylesheet" media="screen">
-
+    <link href="css/home/styles.css" rel="stylesheet">
+    <link href="css/home/topbox.min.css" rel="stylesheet">
+    <link href="css/home/skin-zest.min.css" rel="stylesheet" media="screen">
+    
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab&display=swap" rel="stylesheet">
-
-    <link href="favicon.ico" rel="icon" type="image/x-icon">
-    <title>PhotoCraft</title>
+    
+    <title>PhotoCraft - PhotoCraft</title>
   </head>
   <body data-bs-spy="scroll" data-bs-target="#navbarNav">
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
-      <div class="container-fluid">
-        <a class="navbar-brand me-5" href="#home">
-          <i class="fas fa-camera me-1"></i>
-          Photo<span>Craft</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <div class="navbar-nav ms-auto">
-            <a class="nav-link px-4 active" href="#home">Home</a>
-            <a class="nav-link px-4" href="#portfolio">Portfolio</a>
-            <a class="nav-link px-4" href="#about">About</a>
-            <a class="nav-link px-4" href="#contact">Contact</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <div class="section py-0" id="home">
-      <div id="carouselIndicators" class="carousel slide carousel-fade" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
-          <button type="button" data-bs-target="#carouselIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
-        </div>
-        <div class="carousel-inner">
-          <div class="carousel-item active" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-01.webp" class="d-block w-100" alt="PhotoCraft carousel image 1">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-02.webp" class="d-block w-100" alt="PhotoCraft carousel image 2" loading="lazy">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-03.webp" class="d-block w-100" alt="PhotoCraft carousel image 3" loading="lazy">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-04.webp" class="d-block w-100" alt="PhotoCraft carousel image 4" loading="lazy">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-05.webp" class="d-block w-100" alt="PhotoCraft carousel image 5" loading="lazy">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-06.webp" class="d-block w-100" alt="PhotoCraft carousel image 6" loading="lazy">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-07.webp" class="d-block w-100" alt="PhotoCraft carousel image 7" loading="lazy">
-          </div>
-          <div class="carousel-item" data-bs-interval="10000">
-            <img src="assets/images/carousel/slide-08.webp" class="d-block w-100" alt="PhotoCraft carousel image 8" loading="lazy">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselIndicators" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselIndicators" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="section" id="portfolio">
-      <div class="container-fluid">
-        <div class="row text-center mb-5">
-          <h1 class="text-uppercase underline">Portfolio</h1>
-        </div>
-        <div class="row justify-content-center" id="portfolio-container">
-          <!-- Ajax Loaded Content -->
-        </div>
-        <div class="row">
-          <img class="last-img w-100 px-0" style="object-fit: cover; object-position: bottom;" src="assets/images/portfolio/featured.webp" alt="Featured portfolio image" loading="lazy">
-        </div>
-      </div>
-    </div>
-
-    <div class="section" id="about">
-      <div class="container">
-        <div class="row text-center">
-          <h1 class="d-md-none text-uppercase underline">About Me</h1>
-        </div>
-        <div class="row align-items-center justify-content-center">
-          <div class="col-md-4">
-            <img class="w-100 my-5" src="assets/images/about/about-profile.webp" alt="PhotoCraft profile" loading="lazy">
-          </div>
-          <div class="col-md-8">
-            <h2 class="d-none d-md-block text-uppercase underline mb-5">About Me</h2>
-
-            <p class="mb-4">PhotoCraft is a legacy photography portfolio concept developed in 2021 and preserved as part of my software engineering journey. This static GitHub Pages site showcases the original public-facing experience of the project, including the responsive landing page, gallery lightbox, and visual presentation of a photography-focused brand.</p>
-
-            <p class="mb-1">Photography <span class="percentage ms-3">85%</span></p>
-            <div class="progress mb-3">
-              <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-
-            <p class="mb-1">Photomotion <span class="percentage ms-3">90%</span></p>
-            <div class="progress mb-3">
-              <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-
-            <p class="mb-1">Photoshop <span class="percentage ms-3">80%</span></p>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-
-            <div class="demo-note">
-              <strong>Demo note:</strong> This GitHub Pages deployment is a static showcase of the frontend experience. The full application version includes a Laravel backend, authentication, content management, and media handling features.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section" id="contact">
-      <div class="container">
-        <div class="row text-center mb-5">
-          <h1 class="text-uppercase underline">Contact</h1>
-        </div>
-        <div class="row align-items-center justify-content-center">
-          <div class="col-md-5">
-            <div class="card mb-5">
-              <div class="card-body">
-                <h5 class="card-title">Project Information</h5>
-                <p class="card-text">This page is kept as a lightweight public demo for the PhotoCraft frontend. If you want to review the engineering work behind it, please visit the repository and inspect the full Laravel source code in the main branch.</p>
-              </div>
-              <ul class="list-group list-group-flush border-bottom-0 ps-3 pt-3">
-                <li class="list-group-item border-0"><i class="fas fa-code-branch"></i><a href="https://github.com/fredericxml/photocraft" target="_blank" rel="noopener noreferrer">github.com/fredericxml/photocraft</a></li>
-                <li class="list-group-item border-0"><i class="fas fa-map-marker-alt me-3"></i>Medan, Indonesia</li>
-                <li class="list-group-item border-0"><i class="fas fa-images me-3"></i>Static frontend demonstration</li>
-              </ul>
-              <div class="card-body d-flex justify-content-evenly">
-                <a href="https://github.com/fredericxml" class="card-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://github.com/fredericxml/photocraft" class="card-link" target="_blank" rel="noopener noreferrer" aria-label="Repository"><i class="fas fa-camera"></i></a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-7">
-            <form id="contact-form">
-              <div class="mb-3">
-                <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" placeholder="Your name">
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" placeholder="you@example.com">
-              </div>
-              <div class="mb-4">
-                <label for="message" class="form-label">Message</label>
-                <textarea class="form-control" id="message" rows="3" placeholder="This form is disabled on the static demo."></textarea>
-              </div>
-              <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-dark">Send</button>
-              </div>
-              <p class="form-status text-muted small" id="form-status"></p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <footer class="bg-dark text-light text-center small py-3">
-      Preserved as part of <a href="https://github.com/fredericxml" target="_blank" rel="noopener noreferrer">Frederic Davidsen's engineering portfolio</a>
-    </footer>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-p34f1UUtsS3wqzfto5wAAmdvj+osOnFyQFpp4Ua3gs/ZVWx6oOypYoCJhGGScy+8" crossorigin="anonymous"></script>
-    <script src="assets/js/topbox.min.js"></script>
-    <script src="assets/js/scripts.js"></script>
-  </body>
+<script src="js/demo/seed.js"></script>
+<script src="js/demo/state.js"></script>
+<script src="js/demo/views.js"></script>
+<script>Demo.mount("");</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="js/demo/ajax.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-p34f1UUtsS3wqzfto5wAAmdvj+osOnFyQFpp4Ua3gs/ZVWx6oOypYoCJhGGScy+8" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.4.0/dist/lazyload.min.js"></script>
+<script src="js/home/topbox.min.js"></script>
+<script src="js/home/scripts.js"></script>
+<script src="js/demo/forms.js"></script>
+</body>
 </html>
